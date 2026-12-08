@@ -91,9 +91,9 @@ const BLANK_FORM = {
   status: 'Lead',
   source: '',
   assignedTo: '',
-  propertyInterest: '',
-  preferredBedrooms: '',
-  budget: '',
+  taxId: '',
+  bankRoutingNumber: '',
+  bankAccountNumber: '',
   lastContactedAt: '',
   nextFollowUpAt: '',
   notes: '',
@@ -173,9 +173,9 @@ export function CustomerDetailModal({ open, onClose, customer, onSaved, onDelete
           status: customer.status ?? 'Lead',
           source: customer.source ?? '',
           assignedTo: customer.assignedTo ?? '',
-          propertyInterest: customer.propertyInterest ?? '',
-          preferredBedrooms: customer.preferredBedrooms ?? '',
-          budget: customer.budget ?? '',
+          taxId: customer.taxId ?? '',
+          bankRoutingNumber: customer.bankRoutingNumber ?? '',
+          bankAccountNumber: customer.bankAccountNumber ?? '',
           lastContactedAt: customer.lastContactedAt ?? '',
           nextFollowUpAt: customer.nextFollowUpAt ?? '',
           notes: customer.notes ?? '',
@@ -461,34 +461,34 @@ export function CustomerDetailModal({ open, onClose, customer, onSaved, onDelete
             />
           </Grid>
 
-          {/* 希望物件 */}
+          {/* 納税者番号 */}
           <Grid item xs={12} sm={6}>
             <TextField
-              label="希望物件"
-              value={form.propertyInterest}
-              onChange={handleChange('propertyInterest')}
+              label="納税者番号"
+              value={form.taxId}
+              onChange={handleChange('taxId')}
               fullWidth
               size="small"
             />
           </Grid>
 
-          {/* 希望間取り */}
+          {/* Bank Routing Number */}
           <Grid item xs={12} sm={6}>
             <TextField
-              label="希望間取り"
-              value={form.preferredBedrooms}
-              onChange={handleChange('preferredBedrooms')}
+              label="Bank Routing Number"
+              value={form.bankRoutingNumber}
+              onChange={handleChange('bankRoutingNumber')}
               fullWidth
               size="small"
             />
           </Grid>
 
-          {/* 予算 */}
+          {/* Bank Account Number */}
           <Grid item xs={12} sm={6}>
             <TextField
-              label="予算"
-              value={form.budget}
-              onChange={handleChange('budget')}
+              label="Bank Account Number"
+              value={form.bankAccountNumber}
+              onChange={handleChange('bankAccountNumber')}
               fullWidth
               size="small"
             />

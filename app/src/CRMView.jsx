@@ -26,12 +26,17 @@ import {
   ListItemText,
   ListItemButton,
   Radio,
+  IconButton,
+  Tooltip,
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import LinkIcon from '@mui/icons-material/Link';
 import MergeIcon from '@mui/icons-material/MergeType';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import SwapVertIcon from '@mui/icons-material/SwapVert';
 import { CustomerDetailModal } from './CustomerDetailModal';
 import { FileImportDialog } from './FileImportDialog';
 
@@ -222,6 +227,7 @@ export function CRMView({ onNavigateToTask, onNavigateToBuyer, onNavigateToPrope
   const [sheetsImportOpen, setSheetsImportOpen] = useState(false);
   const [tagFilter, setTagFilter] = useState('');
   const [bulkTagging, setBulkTagging] = useState(false);
+  const [sortOrder, setSortOrder] = useState('none'); // 'none' | 'asc' | 'desc'
   // All properties (for customer → property lookup)
   const [allProperties, setAllProperties] = useState([]);
 
@@ -293,8 +299,14 @@ export function CRMView({ onNavigateToTask, onNavigateToBuyer, onNavigateToPrope
       );
     }
 
+    if (sortOrder === 'asc') {
+      result = [...result].sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '', 'en'));
+    } else if (sortOrder === 'desc') {
+      result = [...result].sort((a, b) => (b.name ?? '').localeCompare(a.name ?? '', 'en'));
+    }
+
     return result;
-  }, [customers, statusFilter, tagFilter, searchText]);
+  }, [customers, statusFilter, tagFilter, searchText, sortOrder]);
 
   // Bulk-add "HI" tag to all customers that don't have it
   const handleBulkHiTag = async () => {
@@ -467,7 +479,16 @@ export function CRMView({ onNavigateToTask, onNavigateToBuyer, onNavigateToPrope
             <Table stickyHeader size="small">
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>氏名</TableCell>
+                  <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                      氏名
+                      <Tooltip title={sortOrder === 'asc' ? 'Z→A に並び替え' : sortOrder === 'desc' ? '並び替えを解除' : 'A→Z に並び替え'}>
+                        <IconButton size="small" onClick={() => setSortOrder(s => s === 'none' ? 'asc' : s === 'asc' ? 'desc' : 'none')} sx={{ p: 0.3 }}>
+                          {sortOrder === 'asc' ? <ArrowUpwardIcon sx={{ fontSize: 14 }} /> : sortOrder === 'desc' ? <ArrowDownwardIcon sx={{ fontSize: 14 }} /> : <SwapVertIcon sx={{ fontSize: 14, opacity: 0.4 }} />}
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
+                  </TableCell>
                   <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>タグ</TableCell>
                   <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>ステータス</TableCell>
                   <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>担当者</TableCell>
