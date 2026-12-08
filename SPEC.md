@@ -364,9 +364,9 @@ ZOHO・Appfolio・WP等の分散した顧客情報を一元管理するCRM機能
 | status | ステータス（Lead / 商談中 / 契約済み / フォローアップ / 見送り） |
 | source | 情報ソース（ZOHO / Appfolio / WP / Qドライブ / 手動入力） |
 | assignedTo | 担当者（displayName） |
-| propertyInterest | 希望物件 |
-| preferredBedrooms | 希望間取り |
-| budget | 予算 |
+| taxId | 納税者番号 |
+| bankRoutingNumber | Bank Routing Number |
+| bankAccountNumber | Bank Account Number |
 | lastContactedAt | 最終接触日（YYYY-MM-DD） |
 | nextFollowUpAt | 次回フォロー日（YYYY-MM-DD） |
 | notes | 備考（データは保持、UI非表示） |
@@ -386,7 +386,7 @@ ZOHO・Appfolio・WP等の分散した顧客情報を一元管理するCRM機能
 | createdAt | ISO8601 |
 
 **機能**:
-- 顧客一覧（テキスト検索・ステータスフィルター・タグフィルター）
+- 顧客一覧（テキスト検索・ステータスフィルター・タグフィルター・氏名アルファベット順ソート）
 - 顧客作成・編集・削除
 - タスクとの紐づけ: 顧客の所有物件（`linkedProperties`）に紐づくタスク（`propertyId` 一致）を「関連タスク」セクションに表示
   - デフォルト: 全所有物件のタスクを一覧（物件名バッジ付き）
