@@ -1310,9 +1310,13 @@ export function TaskView({ initialTaskId = null, onSelectedTaskChange } = {}) {
       const targetColId = overId.slice(7);
       if (draggedColId === targetColId) return;
       setKanbanColumnOrder((prev) => {
-        const base = (prev[kanbanGroupBy] && prev[kanbanGroupBy].length > 0)
+        const allColIds = kanbanSections.map((s) => s.columnId);
+        const saved = (prev[kanbanGroupBy] && prev[kanbanGroupBy].length > 0)
           ? prev[kanbanGroupBy]
-          : kanbanSections.map((s) => s.columnId);
+          : allColIds;
+        // 保存済み順序にない新しいカラムを末尾に追加して統合
+        const newCols = allColIds.filter((id) => !saved.includes(id));
+        const base = [...saved, ...newCols];
         const fromIdx = base.indexOf(draggedColId);
         const toIdx = base.indexOf(targetColId);
         if (fromIdx === -1 || toIdx === -1) return prev;
